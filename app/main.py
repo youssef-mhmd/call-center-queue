@@ -1,4 +1,8 @@
-"""FastAPI web server: a small JSON API plus the web page in app/static."""
+"""FastAPI web server: a small JSON API plus the web page.
+
+The page is a React app. Its source is in frontend/, and its built files are
+in app/static (committed, so no Node is needed to run the project).
+"""
 
 from pathlib import Path
 
@@ -72,4 +76,4 @@ def reset():
     return {"operation": "reset: new empty queue", "state": center.snapshot()}
 
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")

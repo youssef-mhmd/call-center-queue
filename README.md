@@ -23,6 +23,11 @@ uv run main.py
 
 Then open http://127.0.0.1:8000 (it should open in your browser by itself). Press Ctrl+C to stop.
 
+The page has two parts:
+
+- **Simulator**: a live queue. Add calls, answer them and check the wait time. The page draws the linked list (head, nodes, next links, tail) and shows the Python lines that ran for each operation.
+- **Walkthrough**: step-by-step examples for people who have never seen a queue or a linked list. "A morning shift" follows four callers through enqueue, peek and dequeue, including the empty-queue edge cases. "Why calls leave from the head" shows why deleting from the tail of a single linked list would be O(n).
+
 Run the tests:
 
 ```
@@ -37,8 +42,9 @@ data_structures/        <- the part to explain in the exam
     basic_queue.py      Queue built on SinglyLinkedList (enqueue, dequeue, peek)
 app/
     call_center.py      the 3 features, using the Queue
-    main.py             FastAPI web server (JSON API)
-    static/             the web page (HTML, CSS, JS)
+    main.py             FastAPI web server (JSON API + the built page)
+    static/             the built web page (made by `npm run build`, committed)
+frontend/               the web page source: React + TypeScript + Vite
 tests/                  pytest tests for the list, the queue and the app
 main.py                 starts the server
 ```
@@ -58,3 +64,19 @@ The data structures are written by hand. No Python list or `collections.deque` i
 Why insert at the tail and delete from the head? In a single linked list each node only knows the node after it. Removing the head is O(1) (move `head` to `head.next`). Removing the tail would be O(n), because you would have to walk from the head to find the node before the tail. Keeping a `tail` reference is what makes inserting at the tail O(1).
 
 The web page draws the linked list from head to tail and logs each operation (enqueue, dequeue, peek) as you press the buttons.
+
+## Changing the web page (optional)
+
+You only need this if you want to edit the page. Running the project does not need Node, because the built page is already in `app/static`.
+
+With [Node.js](https://nodejs.org) 20 or newer:
+
+```
+cd frontend
+npm install
+npm run dev      # live-reloading page on http://localhost:5173, keep `uv run main.py` running for the API
+npm run build    # writes the finished page into app/static
+```
+
+The interface design follows the [unslop](https://github.com/heydamir/unslop) guidelines by Damir Sokolovsky (CC BY 4.0).
+
