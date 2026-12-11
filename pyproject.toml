@@ -1,0 +1,20 @@
+[project]
+name = "call-center-queue"
+version = "0.1.0"
+description = "Basic call center queue system: a FIFO queue built on a single linked list, with a web UI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx2>=2.18",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

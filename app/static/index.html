@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Center Queue</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Call Center Queue</h1>
+    <p class="sub">FIFO queue built on a single linked list. New calls go in at the tail, agents answer from the head.</p>
+
+    <section class="controls">
+      <form id="new-call-form">
+        <input id="caller" type="text" placeholder="Caller name (optional)" maxlength="40">
+        <button type="submit">New Call (enqueue)</button>
+      </form>
+      <button id="answer-btn">Agent Answers (dequeue)</button>
+      <button id="wait-btn">Check Wait Time (peek)</button>
+      <button id="reset-btn" class="secondary">Reset</button>
+    </section>
+
+    <section class="stats">
+      <div><span class="label">Calls waiting</span><span id="size" class="value">0</span></div>
+      <div><span class="label">Head call waiting for</span><span id="head-wait" class="value">-</span></div>
+      <div><span class="label">Calls answered</span><span id="answered" class="value">0</span></div>
+      <div><span class="label">Last answered</span><span id="last" class="value small">-</span></div>
+    </section>
+
+    <h2>Linked list (head to tail)</h2>
+    <div id="list" class="list"></div>
+
+    <h2>Operations</h2>
+    <ol id="log" class="log" reversed></ol>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
