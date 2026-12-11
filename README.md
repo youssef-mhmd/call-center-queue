@@ -21,7 +21,9 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It insta
 uv run main.py
 ```
 
-Then open http://127.0.0.1:8000 (it should open in your browser by itself). Press Ctrl+C to stop.
+Then open http://127.0.0.1:8001 (it should open in your browser by itself). Press Ctrl+C to stop.
+
+This app always uses port 8001, so it can run next to my other web apps (the root finder uses 8002). If 8001 is already taken, it says so and stops instead of opening the wrong page.
 
 The page has two parts:
 
