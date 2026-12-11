@@ -1,14 +1,22 @@
 import { useEffect, useState } from "react";
-import { BookOpen, PhoneIncoming } from "lucide-react";
+import { BookOpen, Monitor, Moon, PhoneIncoming, Sun } from "lucide-react";
+import { useTheme, type ThemeChoice } from "./theme";
 import { Simulator } from "./views/Simulator";
 import { Walkthrough } from "./views/Walkthrough";
 
 type View = "simulator" | "walkthrough";
 
+const THEMES: { value: ThemeChoice; label: string; Icon: typeof Sun }[] = [
+  { value: "system", label: "System", Icon: Monitor },
+  { value: "light", label: "Light", Icon: Sun },
+  { value: "dark", label: "Dark", Icon: Moon },
+];
+
 const readHash = (): View => (window.location.hash === "#walkthrough" ? "walkthrough" : "simulator");
 
 export function App() {
   const [view, setView] = useState<View>(readHash);
+  const [theme, setTheme] = useTheme();
 
   useEffect(() => {
     const onHash = () => setView(readHash());
@@ -72,6 +80,15 @@ export function App() {
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div className="theme" role="group" aria-label="Theme">
+          {THEMES.map(({ value, label, Icon }) => (
+            <button key={value} aria-pressed={theme === value} onClick={() => setTheme(value)} title={label}>
+              <Icon size={16} strokeWidth={1.5} />
+              {label}
+            </button>
+          ))}
         </div>
       </aside>
 
