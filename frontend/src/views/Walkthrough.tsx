@@ -82,10 +82,10 @@ export function Walkthrough() {
           </div>
           <div>
             <dt>tail</dt>
-            <dd>{tail ? tail.caller : "None"}</dd>
+            <dd>{tail ? tail.caller : step.staleTail ?? "None"}</dd>
           </div>
           <div>
-            <dt>size</dt>
+            <dt>count</dt>
             <dd>{step.nodes.length}</dd>
           </div>
         </dl>

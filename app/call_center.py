@@ -5,13 +5,15 @@ Call center logic: the three features from the project spec.
     Agent Answers       -> queue.dequeue() gives the oldest waiting call
     Check Wait Time     -> queue.peek() gives the head call; now - its arrival
 
-All storage of waiting calls goes through the Queue from data_structures.
+All storage of waiting calls goes through LinkedQueue from data_structures.
+Everything the slides don't cover (arrival time, wait time, walking the list
+to draw it) lives here, not in data_structures/.
 """
 
 import time
 from dataclasses import dataclass
 
-from data_structures import EmptyQueueError, Queue
+from data_structures.linked_queue import LinkedQueue
 
 
 @dataclass
@@ -36,7 +38,7 @@ class Call:
 
 class CallCenter:
     def __init__(self, clock=time.time):
-        self.queue = Queue()      # the waiting calls, oldest at the head
+        self.queue = LinkedQueue()  # the waiting calls, oldest at the head
         self.clock = clock        # swappable so tests can control time
         self._next_id = 1
         self.answered_count = 0
@@ -55,7 +57,7 @@ class CallCenter:
         """Return (call, waited_seconds), or None when nobody is waiting."""
         try:
             call = self.queue.dequeue()
-        except EmptyQueueError:
+        except IndexError:  # "Queue Underflow" / "Queue is empty"
             return None
         waited = call.wait_seconds(self.clock())
         self.answered_count += 1
@@ -67,9 +69,18 @@ class CallCenter:
         """Seconds the head call has waited, or None when the queue is empty."""
         try:
             head_call = self.queue.peek()
-        except EmptyQueueError:
+        except IndexError:  # "Queue Underflow" / "Queue is empty"
             return None
         return head_call.wait_seconds(self.clock())
+
+    def waiting_calls(self) -> list:
+        """Walk the linked list from head to tail, like the slides' search loop."""
+        calls = []
+        current = self.queue.llist.head
+        while current is not None:
+            calls.append(current.data)
+            current = current.next
+        return calls
 
     def snapshot(self) -> dict:
         """Everything the web page needs to draw the queue."""
@@ -82,8 +93,7 @@ class CallCenter:
         return {
             "now": now,
             "size": self.queue.size(),
-            # traverse the linked list from head to tail
-            "calls": [call.to_dict(now) for call in self.queue],
+            "calls": [call.to_dict(now) for call in self.waiting_calls()],
             "head_wait_seconds": None if head_wait is None else round(head_wait, 1),
             "answered_count": self.answered_count,
             "last_answered": last,

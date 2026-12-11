@@ -1,76 +1,73 @@
-// Code shown next to the diagram. Copied from data_structures/ with the
-// comments taken out, so line numbers here are for the panel only.
+// Code shown next to the diagram. Copied from data_structures/ (the code from
+// the course slides) with the comments taken out, so line numbers here are
+// for the panel only.
 
 export type Snippet = {
   file: string;
   lines: string[];
 };
 
+const DEQUEUE = [
+  "def dequeue(self):",
+  "    if self.is_empty():",
+  '        raise IndexError("Queue Underflow")',
+  "    x = self.llist.head.data",
+  "    self.llist.head = self.llist.head.next",
+  "    self.count -= 1",
+  "    return x",
+];
+
 export const SNIPPETS = {
   init: {
-    file: "data_structures/linked_list.py",
+    file: "data_structures/linked_queue.py + linked_list.py",
     lines: [
-      "def __init__(self):",
-      "    self.head = None",
-      "    self.tail = None",
-      "    self._size = 0",
+      "class LinkedQueue:",
+      "    def __init__(self):",
+      "        self.llist = LinkedList()",
+      "        self.count = 0",
+      "",
+      "class LinkedList:",
+      "    def __init__(self):",
+      "        self.head = None",
+      "        self.tail = None",
     ],
   },
   insertAtTail: {
-    file: "data_structures/linked_list.py",
+    file: "data_structures/linked_queue.py + linked_list.py",
     lines: [
-      "def insert_at_tail(self, data):",
-      "    new_node = Node(data)",
+      "def enqueue(self, x):",
+      "    self.llist.add_last(x)",
+      "    self.count += 1",
       "",
-      "    if self.is_empty():",
-      "        self.head = new_node",
-      "        self.tail = new_node",
+      "def add_last(self, data):",
+      "    new_node = Node(data)",
+      "    if self.head is None:",
+      "        self.head = self.tail = new_node",
       "    else:",
       "        self.tail.next = new_node",
       "        self.tail = new_node",
-      "",
-      "    self._size += 1",
     ],
   },
   deleteFromHead: {
-    file: "data_structures/linked_list.py",
-    lines: [
-      "def delete_from_head(self):",
-      "    if self.is_empty():",
-      '        raise IndexError("...")',
-      "",
-      "    removed = self.head",
-      "    self.head = removed.next",
-      "",
-      "    if self.head is None:",
-      "        self.tail = None",
-      "",
-      "    removed.next = None",
-      "    self._size -= 1",
-      "    return removed.data",
-    ],
+    file: "data_structures/linked_queue.py",
+    lines: DEQUEUE,
   },
   dequeue: {
-    file: "data_structures/basic_queue.py",
-    lines: [
-      "def dequeue(self):",
-      "    if self.is_empty():",
-      '        raise EmptyQueueError("dequeue from an empty queue")',
-      "    return self._list.delete_from_head()",
-    ],
+    file: "data_structures/linked_queue.py",
+    lines: DEQUEUE,
   },
   checkWait: {
-    file: "app/call_center.py + data_structures/basic_queue.py",
+    file: "app/call_center.py + data_structures/linked_queue.py",
     lines: [
       "def check_wait_time(self):",
-      "    head_call = self.queue.peek()      # self._list.peek_head()",
+      "    head_call = self.queue.peek()      # self.llist.head.data",
       "    return self.clock() - head_call.arrived_at",
     ],
   },
   tailDelete: {
     file: "not in the project, for comparison only",
     lines: [
-      "def delete_from_tail(self):",
+      "def delete_last(self):",
       "    current = self.head",
       "    while current.next is not self.tail:",
       "        current = current.next",
@@ -84,11 +81,11 @@ export type SnippetKey = keyof typeof SNIPPETS;
 
 // line numbers (1-based) to highlight for each case
 export const HIGHLIGHT = {
-  init: [2, 3, 4],
-  insertEmpty: [2, 4, 5, 6, 11],
-  insertNonEmpty: [2, 7, 8, 9, 11],
-  deleteMiddle: [5, 6, 11, 12, 13],
-  deleteLast: [5, 6, 8, 9, 11, 12, 13],
+  init: [3, 4, 8, 9],
+  insertEmpty: [2, 3, 6, 7, 8],
+  insertNonEmpty: [2, 3, 6, 10, 11],
+  deleteMiddle: [4, 5, 6, 7],
+  deleteLast: [4, 5, 6, 7],
   dequeueEmpty: [2, 3],
   checkWait: [2, 3],
 };

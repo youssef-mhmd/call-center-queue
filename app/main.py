@@ -37,7 +37,7 @@ def get_state():
 def new_call(body: NewCallRequest):
     call = center.new_call(body.caller)
     return {
-        "operation": f"enqueue -> insert_at_tail: call #{call.call_id} ({call.caller}) is the new tail",
+        "operation": f"enqueue -> add_last: call #{call.call_id} ({call.caller}) is the new tail",
         "state": center.snapshot(),
     }
 
@@ -50,7 +50,7 @@ def answer_call():
     call, waited = result
     return {
         "operation": (
-            f"dequeue -> delete_from_head: agent answered call #{call.call_id} "
+            f"dequeue -> head = head.next: agent answered call #{call.call_id} "
             f"({call.caller}) after {waited:.1f}s"
         ),
         "state": center.snapshot(),

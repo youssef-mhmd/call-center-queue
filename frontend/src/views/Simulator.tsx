@@ -46,7 +46,7 @@ export function Simulator() {
     setRemoved(null);
     setChangedLink(wasEmpty ? null : size - 1);
     setCode({ key: "insertAtTail", lines: wasEmpty ? HIGHLIGHT.insertEmpty : HIGHLIGHT.insertNonEmpty });
-    addLog("enqueue", res.operation.replace(/^enqueue -> insert_at_tail: /, ""));
+    addLog("enqueue", res.operation.replace(/^enqueue -> add_last: /, ""));
   }
 
   async function onNewCall(e: React.FormEvent) {
@@ -74,7 +74,7 @@ export function Simulator() {
       setCode({ key: "deleteFromHead", lines: size === 1 ? HIGHLIGHT.deleteLast : HIGHLIGHT.deleteMiddle });
       const waited = res.state.last_answered?.waited_seconds ?? null;
       if (head) setRemoved({ id: head.id, caller: head.caller, meta: `waited ${formatDuration(waited)}` });
-      addLog("dequeue", res.operation.replace(/^dequeue -> delete_from_head: /, ""));
+      addLog("dequeue", res.operation.replace(/^dequeue -> head = head\.next: /, ""));
     } catch (err) {
       setRemoved(null);
       setCode({ key: "dequeue", lines: HIGHLIGHT.dequeueEmpty });

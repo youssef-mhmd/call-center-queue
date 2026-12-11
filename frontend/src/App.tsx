@@ -51,11 +51,11 @@ export function App() {
           <span className="nav-label">Data structures</span>
           <div className="file">
             <span className="mono">linked_list.py</span>
-            <span className="file-desc">Node and SinglyLinkedList</span>
+            <span className="file-desc">Node and LinkedList</span>
           </div>
           <div className="file">
-            <span className="mono">basic_queue.py</span>
-            <span className="file-desc">Queue built on the list</span>
+            <span className="mono">linked_queue.py</span>
+            <span className="file-desc">LinkedQueue built on the list</span>
           </div>
         </div>
 
@@ -65,12 +65,12 @@ export function App() {
             <tbody>
               <tr>
                 <td>enqueue</td>
-                <td>insert at tail</td>
+                <td>add_last</td>
                 <td>O(1)</td>
               </tr>
               <tr>
                 <td>dequeue</td>
-                <td>delete from head</td>
+                <td>head = head.next</td>
                 <td>O(1)</td>
               </tr>
               <tr>

@@ -36,10 +36,10 @@ export function ListDiagram({ nodes, removed, changedLink = null, caption }: Pro
           <code>
             <span className="accent-ink">head</span> = None
           </code>
-          <code>
-            <span className="tail-ink">tail</span> = None
-          </code>
-          <span className="muted">The queue is empty, so both pointers point to nothing</span>
+          <span className="muted">
+            The queue is empty because head is None. add_last checks head first, so tail isn't used until the next call
+            arrives.
+          </span>
         </div>
       ) : (
         <div className="chain">

@@ -1,10 +1,11 @@
 import pytest
 
-from data_structures import EmptyQueueError, Queue
+from data_structures.linked_list import LinkedList
+from data_structures.linked_queue import LinkedQueue
 
 
 def test_queue_is_fifo():
-    q = Queue()
+    q = LinkedQueue()
     for x in [10, 20, 30]:
         q.enqueue(x)
 
@@ -17,31 +18,33 @@ def test_queue_is_fifo():
 
 
 def test_peek_does_not_remove():
-    q = Queue()
+    q = LinkedQueue()
     q.enqueue("first")
     q.enqueue("second")
     assert q.peek() == "first"
     assert q.size() == 2
 
 
-def test_iteration_goes_front_to_back():
-    q = Queue()
-    for x in "abc":
-        q.enqueue(x)
-    assert list(q) == ["a", "b", "c"]
-
-
 def test_empty_queue_errors():
-    q = Queue()
-    with pytest.raises(EmptyQueueError):
+    q = LinkedQueue()
+    with pytest.raises(IndexError, match="Queue Underflow"):
         q.dequeue()
-    with pytest.raises(EmptyQueueError):
+    with pytest.raises(IndexError, match="Queue is empty"):
         q.peek()
 
 
-def test_queue_does_not_use_python_list_or_deque():
-    q = Queue()
+def test_refill_after_empty():
+    q = LinkedQueue()
     q.enqueue(1)
-    storage = vars(q)["_list"]
-    assert type(storage).__name__ == "SinglyLinkedList"
-    assert not any(isinstance(v, list) for v in vars(storage).values())
+    q.dequeue()
+    q.enqueue(2)
+    q.enqueue(3)
+    assert q.dequeue() == 2
+    assert q.dequeue() == 3
+
+
+def test_queue_is_stored_in_a_linked_list():
+    q = LinkedQueue()
+    q.enqueue(1)
+    assert isinstance(q.llist, LinkedList)
+    assert not any(isinstance(v, list) for v in vars(q.llist).values())

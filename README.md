@@ -38,10 +38,10 @@ uv run pytest
 
 ```
 data_structures/        <- the part to explain in the exam
-    linked_list.py      Node and SinglyLinkedList (insert_at_tail, delete_from_head, peek_head)
-    basic_queue.py      Queue built on SinglyLinkedList (enqueue, dequeue, peek)
+    linked_list.py      Node and LinkedList (add_last with a tail pointer)
+    linked_queue.py     LinkedQueue built on LinkedList (enqueue, dequeue, peek)
 app/
-    call_center.py      the 3 features, using the Queue
+    call_center.py      the 3 features, using LinkedQueue
     main.py             FastAPI web server (JSON API + the built page)
     static/             the built web page (made by `npm run build`, committed)
 frontend/               the web page source: React + TypeScript + Vite
@@ -49,17 +49,19 @@ tests/                  pytest tests for the list, the queue and the app
 main.py                 starts the server
 ```
 
-The data structures are written by hand. No Python list or `collections.deque` is used to store the calls: the nodes are linked to each other only through their `next` references.
+The data structures use only code from the course slides ("Linked List Operations" and "Queue Data Structure"). `LinkedQueue` has the same methods and errors as the slides' `ArrayQueue`, but it stores the calls in a `LinkedList` instead of an array. No Python list or `collections.deque` is used to store the calls: the nodes are linked only through their `next` references.
+
+Everything else the app needs (the call's arrival time, the wait time, walking the list to draw it) is in `app/call_center.py`, not in `data_structures/`.
 
 ## How the queue maps onto the linked list
 
 | Queue operation | Linked list operation | Time |
 |---|---|---|
-| `enqueue(call)` | `insert_at_tail(call)` | O(1) |
-| `dequeue()` | `delete_from_head()` | O(1) |
-| `peek()` | `peek_head()` | O(1) |
-| `is_empty()` | `is_empty()` | O(1) |
-| `size()` | `len(list)` | O(1) |
+| `enqueue(x)` | `add_last(x)` (the tail pointer version) | O(1) |
+| `dequeue()` | `self.llist.head = self.llist.head.next` (removing the head) | O(1) |
+| `peek()` | read `self.llist.head.data` | O(1) |
+| `is_empty()` | `self.count == 0` | O(1) |
+| `size()` | `self.count` | O(1) |
 
 Why insert at the tail and delete from the head? In a single linked list each node only knows the node after it. Removing the head is O(1) (move `head` to `head.next`). Removing the tail would be O(n), because you would have to walk from the head to find the node before the tail. Keeping a `tail` reference is what makes inserting at the tail O(1).
 

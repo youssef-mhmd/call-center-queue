@@ -11,6 +11,7 @@ export type Step = {
   code: SnippetKey;
   highlight: number[];
   result?: string;
+  staleTail?: string;
 };
 
 export type Example = {
@@ -50,8 +51,8 @@ const morningShift: Example = {
       title: "Amira calls",
       clock: "09:00:00",
       text:
-        "New Call runs enqueue, which runs insert_at_tail. A new node is made for Amira. " +
-        "The list was empty, so this one node is both the head and the tail.",
+        "New Call runs enqueue, which runs add_last and adds 1 to count. A new node is made for Amira. " +
+        "head is None, so the first branch runs: this one node becomes both the head and the tail.",
       nodes: [at(amira, "09:00:00", "changed")],
       code: "insertAtTail",
       highlight: HIGHLIGHT.insertEmpty,
@@ -91,8 +92,8 @@ const morningShift: Example = {
       title: "An agent answers",
       clock: "09:02:30",
       text:
-        "Agent Answers runs dequeue, which runs delete_from_head. The head pointer moves to the next node (Ben), " +
-        "and Amira's node is unlinked and returned to the agent. This is O(1) too.",
+        "Agent Answers runs dequeue. It saves the head's data in x, then moves head to head.next (Ben), " +
+        "the same special case as removing the head in the slides. Amira's call is returned to the agent. This is O(1) too.",
       nodes: [at(ben, "09:00:40", "changed"), at(chloe, "09:01:15")],
       removed: { ...amira, meta: "waited 2:30" },
       code: "deleteFromHead",
@@ -129,10 +130,11 @@ const morningShift: Example = {
       title: "The last call is answered",
       clock: "09:05:00",
       text:
-        "Removing the only node sets head to None. The tail still points at Dan's old node, so the code sets " +
-        "tail to None as well. Forgetting this line is the most common bug in a linked list queue.",
+        "Moving head to head.next sets head to None, and count goes back to 0. tail still points at Dan's old node, " +
+        "but that's harmless: add_last checks self.head is None first, and sets head and tail to the new node together.",
       nodes: [],
       removed: { ...dan, meta: "waited 1:50" },
+      staleTail: "Dan's old node",
       code: "deleteFromHead",
       highlight: HIGHLIGHT.deleteLast,
     },
@@ -140,9 +142,10 @@ const morningShift: Example = {
       title: "An agent tries an empty queue",
       clock: "09:05:30",
       text:
-        "There is nothing to dequeue, so the queue raises EmptyQueueError instead of breaking. " +
+        "count is 0, so dequeue raises IndexError(\"Queue Underflow\"), as in the queue slides. " +
         "The app catches it and tells the agent that no calls are waiting.",
       nodes: [],
+      staleTail: "Dan's old node",
       code: "dequeue",
       highlight: HIGHLIGHT.dequeueEmpty,
       result: "No calls waiting",
@@ -163,18 +166,18 @@ const whyHead: Example = {
       title: "Each node only knows the next one",
       text:
         "In a single linked list a node holds its data and one link, next. There is no link back to the node before it. " +
-        "We also keep two pointers into the list: head and tail.",
+        "The list keeps two pointers into it: head and tail.",
       nodes: [a, b, c],
       code: "init",
-      highlight: [2, 3],
+      highlight: [8, 9],
     },
     {
       title: "Removing the head takes one step",
-      text: "To remove the first node we only move head to head.next. The list size doesn't matter, so this is O(1).",
+      text: "To remove the first node we only move head to head.next, as dequeue does. The list size doesn't matter, so this is O(1).",
       nodes: [{ ...b, mark: "changed" }, c],
       removed: a,
       code: "deleteFromHead",
-      highlight: [5, 6],
+      highlight: [5],
     },
     {
       title: "Removing the tail would need the node before it",
@@ -203,7 +206,7 @@ const whyHead: Example = {
         "Putting the queue's front at the head gives O(1) for both enqueue and dequeue.",
       nodes: [a, b, c],
       code: "insertAtTail",
-      highlight: [8, 9],
+      highlight: [10, 11],
     },
   ],
 };
