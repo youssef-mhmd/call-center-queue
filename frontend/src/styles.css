@@ -269,6 +269,8 @@ input::placeholder { color: var(--muted); }
 
 .chain { display: flex; align-items: flex-end; }
 .slot { display: flex; align-items: flex-end; }
+/* nodes keep their size; the diagram scrolls sideways when the list is long */
+.chain, .slot, .removed { flex: none; }
 .slot-col, .removed, .link-col { display: flex; flex-direction: column; }
 
 .pointer-row {
@@ -334,7 +336,7 @@ input::placeholder { color: var(--muted); }
 }
 .node-ticket { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); }
 .node-name { font-size: 15px; font-weight: 500; line-height: 20px; white-space: nowrap; }
-.node-meta { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.node-meta { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .node-next {
   display: flex;
