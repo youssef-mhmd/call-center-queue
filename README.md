@@ -13,7 +13,13 @@ Features:
 - **Agent Answers (Service)**: dequeues the oldest waiting call (delete from head of the linked list).
 - **Check Wait Time**: shows how long the call at the head of the queue has been waiting.
 
-## Run it
+## Try it online
+
+Live version: https://youssef-mhmd.github.io/call-center-queue/
+
+It runs fully in your browser, with no server. The same Python files from `data_structures/` and `app/` run in the page through [Pyodide](https://pyodide.org) (Python compiled for the browser). The first visit downloads about 13 MB for Python itself, so it takes a few seconds before the Simulator answers.
+
+## Run it on your computer
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs the right Python and the packages for you. The same commands work on Windows, macOS, Linux and WSL.
 
@@ -44,9 +50,12 @@ data_structures/        <- the part to explain in the exam
     linked_queue.py     LinkedQueue built on LinkedList (enqueue, dequeue, peek)
 app/
     call_center.py      the 3 features, using LinkedQueue
+    actions.py          what each button does (used by both versions below)
     main.py             FastAPI web server (JSON API + the built page)
+    browser.py          the same actions for the GitHub Pages version (Pyodide)
     static/             the built web page (made by `npm run build`, committed)
 frontend/               the web page source: React + TypeScript + Vite
+.github/workflows/      builds the Pages version and publishes it on every push to main
 tests/                  pytest tests for the list, the queue and the app
 main.py                 starts the server
 ```
@@ -81,6 +90,25 @@ npm install
 npm run dev      # live-reloading page on http://localhost:5173, keep `uv run main.py` running for the API
 npm run build    # writes the finished page into app/static
 ```
+
+The GitHub Pages version is a second build of the same page:
+
+```
+npm run dev:pages     # live-reloading page with Python in the browser, no server needed
+npm run build:pages   # writes the Pages site into frontend/dist
+```
+
+## How the two versions differ
+
+| | `uv run main.py` | GitHub Pages |
+|---|---|---|
+| Where Python runs | on your computer, behind FastAPI | in the browser, with Pyodide |
+| How the page calls it | `fetch("/api/...")` | `app/browser.py` `run(...)` |
+| Python code used | `data_structures/`, `app/call_center.py`, `app/actions.py` | the same files |
+
+`frontend/src/api.ts` picks the way: the Pages build sets `VITE_BACKEND=pyodide` (in `frontend/.env.pages`). `frontend/src/pyodideBackend.ts` loads Pyodide, copies the `.py` files into it and calls `app/browser.py`. Pyodide's own files are served from the site, so it needs no other website.
+
+The workflow in `.github/workflows/pages.yml` runs the tests, builds the Pages version and publishes it. It needs Pages turned on once in the repository: Settings > Pages > Source: GitHub Actions.
 
 The interface design follows the [unslop](https://github.com/heydamir/unslop) guidelines by Damir Sokolovsky (CC BY 4.0).
 

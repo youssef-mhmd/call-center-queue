@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Headphones, ListPlus, PhoneIncoming, RotateCcw, Timer } from "lucide-react";
-import { api, formatDuration, ticket, type QueueState } from "../api";
+import { api, formatDuration, IN_BROWSER, ticket, type QueueState } from "../api";
 import { HIGHLIGHT, SNIPPETS, type SnippetKey } from "../code";
 import { CodePanel } from "../components/CodePanel";
 import { ListDiagram, type DiagramNode } from "../components/ListDiagram";
@@ -114,8 +114,12 @@ export function Simulator() {
         <div>
           <h1>Simulator</h1>
           <p className="lead">
-            A live queue on the server. Every button runs a real operation from <code>data_structures/</code>
+            {IN_BROWSER
+              ? "A live queue, with Python running in your browser. "
+              : "A live queue on the server. "}
+            Every button runs a real operation from <code>data_structures/</code>
           </p>
+          {IN_BROWSER && !state && <p className="muted">Loading Python in your browser…</p>}
         </div>
       </header>
 

@@ -2,6 +2,8 @@
 
 The page is a React app. Its source is in frontend/, and its built files are
 in app/static (committed, so no Node is needed to run the project).
+What each endpoint does is in app/actions.py, which the GitHub Pages version
+also runs in the browser.
 """
 
 from pathlib import Path
@@ -11,6 +13,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from app import actions
 from app.call_center import CallCenter
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -30,50 +33,32 @@ def index():
 
 @app.get("/api/state")
 def get_state():
-    return center.snapshot()
+    return actions.get_state(center)
 
 
 @app.post("/api/calls")
 def new_call(body: NewCallRequest):
-    call = center.new_call(body.caller)
-    return {
-        "operation": f"enqueue -> add_last: call #{call.call_id} ({call.caller}) is the new tail",
-        "state": center.snapshot(),
-    }
+    return actions.new_call(center, body.caller)
 
 
 @app.post("/api/answer")
 def answer_call():
-    result = center.answer_call()
-    if result is None:
-        raise HTTPException(status_code=409, detail="The queue is empty, there is no call to answer.")
-    call, waited = result
-    return {
-        "operation": (
-            f"dequeue -> head = head.next: agent answered call #{call.call_id} "
-            f"({call.caller}) after {waited:.1f}s"
-        ),
-        "state": center.snapshot(),
-    }
+    try:
+        return actions.answer_call(center)
+    except actions.EmptyQueueError as err:
+        raise HTTPException(status_code=409, detail=str(err))
 
 
 @app.get("/api/wait-time")
 def wait_time():
-    seconds = center.check_wait_time()
-    if seconds is None:
-        return {"operation": "peek: the queue is empty", "wait_seconds": None}
-    head = center.queue.peek()
-    return {
-        "operation": f"peek -> head is call #{head.call_id} ({head.caller}), waiting {seconds:.1f}s",
-        "wait_seconds": round(seconds, 1),
-    }
+    return actions.wait_time(center)
 
 
 @app.post("/api/reset")
 def reset():
     global center
     center = CallCenter()
-    return {"operation": "reset: new empty queue", "state": center.snapshot()}
+    return actions.reset_state(center)
 
 
 app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
