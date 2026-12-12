@@ -507,3 +507,59 @@ kbd {
   .split, .tabs { grid-template-columns: 1fr; }
   .toolbar-end { margin-left: 0; }
 }
+
+/* Phones: one column, tighter spacing, full-width controls */
+
+@media (max-width: 640px) {
+  /* header: brand and theme on one row, the two views as equal tabs below */
+  .sidebar { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 12px; }
+  .brand { padding: 0 4px; }
+  .theme { grid-column: 2; grid-row: 1; width: auto; margin: 0; }
+  .theme button { width: 36px; }
+  .theme-label { display: none; }
+  .nav { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
+  .nav-item { justify-content: center; }
+
+  .page { padding: 20px 12px 32px; gap: 16px; }
+  .page-header h1 { font-size: 24px; line-height: 28px; }
+  .lead { font-size: 14px; }
+
+  /* controls: name + New call on one row, then two buttons per row */
+  .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .new-call { grid-column: 1 / -1; margin-right: 0; }
+  .new-call input { flex: 1; width: auto; min-width: 0; height: 40px; }
+  /* labels may wrap on very narrow phones instead of pushing the page wider */
+  .toolbar .btn { justify-content: center; gap: 6px; padding: 6px 10px; height: auto; min-height: 40px; line-height: 18px; text-align: center; }
+  .new-call .btn { flex: none; }
+  .toolbar-end { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+
+  .stats { gap: 8px; }
+  .stat { padding: 12px 14px; gap: 4px; border-radius: 10px; }
+  .stat-label { font-size: 12px; line-height: 16px; }
+  .stat-figure { font-size: 22px; line-height: 28px; }
+
+  .panel { padding: 16px; border-radius: 12px; }
+  .panel-head { flex-wrap: wrap; gap: 4px 12px; margin-bottom: 12px; }
+  .split { gap: 16px; }
+
+  /* linked list: smaller nodes so more of the chain fits, scroll for the rest */
+  .diagram { gap: 16px; min-height: 140px; padding: 16px 12px; }
+  .diagram-caption { top: 8px; right: 12px; font-size: 12px; }
+  .node { height: 68px; }
+  .node-data { min-width: 96px; padding: 0 10px; }
+  .node-name { font-size: 14px; }
+  .node-next { width: 44px; }
+  .pointers { flex-wrap: wrap; gap: 8px 20px; }
+
+  .code { font-size: 12px; }
+  .code-line { gap: 10px; padding: 0 10px 0 8px; }
+
+  .oplog li { gap: 10px; }
+  .oplog .op { width: 56px; }
+
+  .tab { padding: 12px 14px; }
+  .explain p { font-size: 14px; line-height: 22px; }
+  .stepper { margin-top: 16px; }
+  .stepper .btn { flex: 1; justify-content: center; }
+  .keys { display: none; } /* arrow-key hint is for keyboards */
+}

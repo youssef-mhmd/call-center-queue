@@ -86,7 +86,7 @@ export function App() {
           {THEMES.map(({ value, label, Icon }) => (
             <button key={value} aria-pressed={theme === value} onClick={() => setTheme(value)} title={label}>
               <Icon size={16} strokeWidth={1.5} />
-              {label}
+              <span className="theme-label">{label}</span>
             </button>
           ))}
         </div>
