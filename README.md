@@ -46,8 +46,7 @@ uv run pytest
 
 ```
 data_structures/        <- the part to explain in the exam
-    linked_list.py      Node and LinkedList (add_last with a tail pointer)
-    linked_queue.py     LinkedQueue built on LinkedList (enqueue, dequeue, peek)
+    linked_queue.py     Node, LinkedList (add_last with tail pointer), and LinkedQueue
 app/
     call_center.py      the 3 features, using LinkedQueue
     actions.py          what each button does (used by both versions below)

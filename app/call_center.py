@@ -55,9 +55,8 @@ class CallCenter:
     # Feature 2: Agent Answers (Service) -> dequeue from the head
     def answer_call(self):
         """Return (call, waited_seconds), or None when nobody is waiting."""
-        try:
-            call = self.queue.dequeue()
-        except IndexError:  # "Queue Underflow" / "Queue is empty"
+        call = self.queue.dequeue()
+        if call is None:
             return None
         waited = call.wait_seconds(self.clock())
         self.answered_count += 1
@@ -67,9 +66,8 @@ class CallCenter:
     # Feature 3: Check Wait Time -> look at the head without removing it
     def check_wait_time(self):
         """Seconds the head call has waited, or None when the queue is empty."""
-        try:
-            head_call = self.queue.peek()
-        except IndexError:  # "Queue Underflow" / "Queue is empty"
+        head_call = self.queue.peek()
+        if head_call is None:
             return None
         return head_call.wait_seconds(self.clock())
 

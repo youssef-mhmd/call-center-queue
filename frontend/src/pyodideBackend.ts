@@ -4,7 +4,6 @@
 import { loadPyodide } from "pyodide";
 
 import dsInit from "../../data_structures/__init__.py?raw";
-import linkedList from "../../data_structures/linked_list.py?raw";
 import linkedQueue from "../../data_structures/linked_queue.py?raw";
 import appInit from "../../app/__init__.py?raw";
 import callCenter from "../../app/call_center.py?raw";
@@ -13,7 +12,6 @@ import browser from "../../app/browser.py?raw";
 
 const FILES: Record<string, string> = {
   "data_structures/__init__.py": dsInit,
-  "data_structures/linked_list.py": linkedList,
   "data_structures/linked_queue.py": linkedQueue,
   "app/__init__.py": appInit,
   "app/call_center.py": callCenter,

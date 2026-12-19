@@ -1,10 +1,21 @@
-# Queue, from the "Queue Data Structure" slides (ArrayQueue), but stored in a
-# LinkedList instead of an array:
-#   enqueue -> add_last (insert at the tail)
-#   dequeue -> self.llist.head = self.llist.head.next (delete the head,
-#              the special case from the slides' remove)
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
 
-from data_structures.linked_list import LinkedList
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def add_last(self, data):
+        new_node = Node(data)
+        if self.head is None:
+            self.head = self.tail = new_node
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
 
 
 class LinkedQueue:
@@ -24,7 +35,8 @@ class LinkedQueue:
 
     def dequeue(self):
         if self.is_empty():
-            raise IndexError("Queue Underflow")
+            print("Queue Underflow")
+            return
         x = self.llist.head.data
         self.llist.head = self.llist.head.next
         self.count -= 1
@@ -32,5 +44,6 @@ class LinkedQueue:
 
     def peek(self):
         if self.is_empty():
-            raise IndexError("Queue is empty")
+            print("Queue is empty")
+            return
         return self.llist.head.data

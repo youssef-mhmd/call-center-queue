@@ -83,9 +83,10 @@ export function Simulator() {
   }
 
   async function checkWait() {
+    const wasEmpty = (state?.size ?? 0) === 0;
     const res = await api.waitTime();
     setChangedLink(null);
-    setCode({ key: "checkWait", lines: HIGHLIGHT.checkWait });
+    setCode({ key: "checkWait", lines: wasEmpty ? HIGHLIGHT.peekEmpty : HIGHLIGHT.checkWait });
     addLog("peek", res.operation.replace(/^peek -> /, "").replace(/^peek: /, ""));
     apply(await api.state());
   }
@@ -117,7 +118,7 @@ export function Simulator() {
             {IN_BROWSER
               ? "A live queue, with Python running in your browser. "
               : "A live queue on the server. "}
-            Every button runs a real operation from <code>data_structures/</code>
+            Every button runs a real operation from <code>data_structures/linked_queue.py</code>
           </p>
           {IN_BROWSER && !state && <p className="muted">Loading Python in your browser…</p>}
         </div>

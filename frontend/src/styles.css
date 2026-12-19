@@ -397,7 +397,7 @@ input::placeholder { color: var(--muted); }
 }
 .code-line { display: flex; gap: 16px; padding: 0 16px 0 12px; border-left: 2px solid transparent; color: var(--text-2); white-space: pre; }
 .code-line.on { background: var(--accent-soft); border-left-color: var(--accent); color: var(--text); }
-.ln { width: 16px; text-align: right; color: var(--muted); flex: none; user-select: none; }
+.ln { width: 22px; text-align: right; color: var(--muted); flex: none; user-select: none; }
 
 /* Operations log */
 

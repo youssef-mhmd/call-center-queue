@@ -48,14 +48,10 @@ export function App() {
         </nav>
 
         <div className="nav-section">
-          <span className="nav-label">Data structures</span>
-          <div className="file">
-            <span className="mono">linked_list.py</span>
-            <span className="file-desc">Node and LinkedList</span>
-          </div>
+          <span className="nav-label">Data structure</span>
           <div className="file">
             <span className="mono">linked_queue.py</span>
-            <span className="file-desc">LinkedQueue built on the list</span>
+            <span className="file-desc">Node, LinkedList, and LinkedQueue</span>
           </div>
         </div>
 

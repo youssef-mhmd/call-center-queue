@@ -1,7 +1,4 @@
-import pytest
-
-from data_structures.linked_list import LinkedList
-from data_structures.linked_queue import LinkedQueue
+from data_structures.linked_queue import LinkedList, LinkedQueue
 
 
 def test_queue_is_fifo():
@@ -25,12 +22,10 @@ def test_peek_does_not_remove():
     assert q.size() == 2
 
 
-def test_empty_queue_errors():
+def test_empty_queue_returns_none():
     q = LinkedQueue()
-    with pytest.raises(IndexError, match="Queue Underflow"):
-        q.dequeue()
-    with pytest.raises(IndexError, match="Queue is empty"):
-        q.peek()
+    assert q.dequeue() is None
+    assert q.peek() is None
 
 
 def test_refill_after_empty():

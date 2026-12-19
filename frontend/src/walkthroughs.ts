@@ -142,8 +142,8 @@ const morningShift: Example = {
       title: "An agent tries an empty queue",
       clock: "09:05:30",
       text:
-        "count is 0, so dequeue raises IndexError(\"Queue Underflow\"), as in the queue slides. " +
-        "The app catches it and tells the agent that no calls are waiting.",
+        "count is 0, so dequeue prints \"Queue Underflow\" and returns None. " +
+        "The app sees None and tells the agent that no calls are waiting.",
       nodes: [],
       staleTail: "Dan's old node",
       code: "dequeue",
@@ -169,7 +169,7 @@ const whyHead: Example = {
         "The list keeps two pointers into it: head and tail.",
       nodes: [a, b, c],
       code: "init",
-      highlight: [8, 9],
+      highlight: HIGHLIGHT.whyHeadInit,
     },
     {
       title: "Removing the head takes one step",
@@ -177,7 +177,7 @@ const whyHead: Example = {
       nodes: [{ ...b, mark: "changed" }, c],
       removed: a,
       code: "deleteFromHead",
-      highlight: [5],
+      highlight: HIGHLIGHT.whyHeadRemove,
     },
     {
       title: "Removing the tail would need the node before it",
@@ -206,7 +206,7 @@ const whyHead: Example = {
         "Putting the queue's front at the head gives O(1) for both enqueue and dequeue.",
       nodes: [a, b, c],
       code: "insertAtTail",
-      highlight: [10, 11],
+      highlight: HIGHLIGHT.whyHeadTail,
     },
   ],
 };
